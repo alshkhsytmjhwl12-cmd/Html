@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 منصة مشاركة الملفات</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .user-card {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-right: 4px solid var(--success);
+        }
+
+        .user-card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-id {
+            background: var(--light);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .upload-section {
+            background: white;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px dashed var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .upload-section:hover {
+            border-color: var(--success);
+            transform: translateY(-2px);
+        }
+
+        .upload-section h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-label {
+            display: block;
+            padding: 20px;
+            background: var(--light);
+            border: 2px dashed var(--gray);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray);
+        }
+
+        .file-label:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .file-label.has-file {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e1156d;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #3ab8d9;
+            transform: translateY(-2px);
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px;
+            flex-wrap: wrap;
+        }
+
+        .files-section {
+            margin: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-preview {
+            height: 120px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .file-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-preview .file-icon {
+            font-size: 3rem;
+            color: var(--gray);
+        }
+
+        .file-info {
+            padding: 20px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .file-actions .btn {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            flex: 1;
+            min-width: 70px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .file-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .file-type-tag {
+            background: var(--light);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-bar {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🚀 منصة مشاركة الملفات</h1>
+            <p>شارك ملفاتك بسهولة وأمان مع الآخرين</p>
+        </div>
+
+        <!-- User Info -->
+        <div class="user-card">
+            <h3>👤 المستخدم الحالي</h3>
+            <div class="user-id">{{ user_id[:8] }}...</div>
+            <small style="color: var(--gray); margin-top: 8px; display: block;">
+                يمكنك مشاركة هذا الرابط مع الآخرين لمشاهدة ملفاتك فقط
+            </small>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <h3>📤 رفع ملف جديد</h3>
+            <form method="POST" action="/" enctype="multipart/form-data" class="upload-form">
+                <div class="file-input-wrapper">
+                    <input type="file" name="file" id="fileInput" class="file-input" required 
+                           accept=".png,.jpg,.jpeg,.gif,.mp4,.mov,.avi,.pdf,.txt">
+                    <label for="fileInput" class="file-label" id="fileLabel">
+                        <span>📁 انقر لاختيار ملف أو اسحب الملف هنا</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    📤 رفع الملف
+                </button>
+            </form>
+            
+            <div class="file-types">
+                <span class="file-type-tag">PNG</span>
+                <span class="file-type-tag">JPG</span>
+                <span class="file-type-tag">GIF</span>
+                <span class="file-type-tag">MP4</span>
+                <span class="file-type-tag">MOV</span>
+                <span class="file-type-tag">PDF</span>
+                <span class="file-type-tag">TXT</span>
+            </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="actions-bar">
+            <a href="/clear_all" class="btn btn-danger" onclick="return confirm('هل أنت متأكد من حذف جميع ملفاتك؟')">
+                🗑️ حذف جميع ملفاتي
+            </a>
+        </div>
+
+        <!-- Files Section -->
+        <div class="files-section">
+            <h3 class="section-title">📁 ملفاتي المرفوعة</h3>
+            
+            {% if files %}
+            <div class="files-grid">
+                {% for file in files %}
+                <div class="file-card">
+                    <div class="file-preview">
+                        {% if file.file_type in ['jpg', 'jpeg', 'png', 'gif'] %}
+                            <img src="{{ url_for('uploaded_file', filename=file.filename) }}" 
+                                 alt="{{ file.original_name }}"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="file-icon" style="display: none;">🖼️</div>
+                        {% elif file.file_type in ['mp4', 'mov', 'avi'] %}
+                            <div class="file-icon">🎬</div>
+                        {% elif file.file_type == 'pdf' %}
+                            <div class="file-icon">📄</div>
+                        {% else %}
+                            <div class="file-icon">📁</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="file-info">
+                        <div class="file-name" title="{{ file.original_name }}">
+                            {{ file.original_name }}
+                        </div>
+                        <div class="file-meta">
+                            <span>🕒 {{ file.upload_time }}</span>
+                            <span>📊 {{ file.file_type|upper }}</span>
+                        </div>
+                        <div class="file-actions">
+                            <a href="/view/{{ file.id }}" class="btn btn-primary">👁️ معاينة</a>
+                            <a href="{{ url_for('uploaded_file', filename=file.filename) }}" 
+                               class="btn btn-success" download>📥 تحميل</a>
+                            <a href="/delete/{{ file.id }}" 
+                               class="btn btn-danger"
+                               onclick="return confirm('هل تريد حذف {{ file.original_name }}؟')">
+                               🗑️ حذف
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="icon">📭</div>
+                <h3>لا توجد ملفات مرفوعة بعد</h3>
+                <p>قم برفع ملفك الأول باستخدام النموذج أعلاه</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        🎉 تم رفع الملف بنجاح!
+    </div>
+
+    <script>
+        // إدارة اختيار الملف
+        const fileInput = document.getElementById('fileInput');
+        const fileLabel = document.getElementById('fileLabel');
+
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                fileLabel.classList.add('has-file');
+                fileLabel.innerHTML = `<span>✅ ${this.files[0].name}</span>`;
+            } else {
+                fileLabel.classList.remove('has-file');
+                fileLabel.innerHTML = '<span>📁 انقر لاختيار ملف أو اسحب الملف هنا</span>';
+            }
+        });
+
+        // سحب وإفلات الملفات
+        fileLabel.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.background = 'var(--success)';
+            this.style.color = 'white';
+            this.style.borderColor = 'var(--success)';
+        });
+
+        fileLabel.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            if (!fileLabel.classList.contains('has-file')) {
+                this.style.background = 'var(--light)';
+                this.style.color = 'var(--gray)';
+                this.style.borderColor = 'var(--gray)';
+            }
+        });
+
+        fileLabel.addEventListener('drop', function(e) {
+            e.preventDefault();
+            fileInput.files = e.dataTransfer.files;
+            fileInput.dispatchEvent(new Event('change'));
+        });
+
+        // إظهار الإشعار إذا كان هناك ملف جديد
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('uploaded')) {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // نسخ معرف المستخدم
+        function copyUserId() {
+            const userId = '{{ user_id }}';
+            navigator.clipboard.writeText(userId).then(() => {
+                const notification = document.getElementById('notification');
+                notification.textContent = '✅ تم نسخ معرف المستخدم';
+                notification.style.background = 'var(--success)';
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
